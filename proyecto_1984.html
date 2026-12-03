@@ -3,123 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proyecto 1984</title>
+<title>1984: un año que nos lee | Jorge Cardiel Herrera</title>
 <meta name="description" content="Proyecto de investigación sobre las resonancias tecnoculturales del año 1984: un archivo sobre el acoplamiento entre técnica, cultura y poder.">
 <meta name="author" content="Jorge Cardiel Herrera">
 <style>
-  :root {
-    --bg: #0b0e14;
-    --fg: #eaeef3;
-    --muted: #a4acb9;
-    --card: #121826;
-    --accent: #8ab4ff;
-    --rule: #1f2635;
+:root {
+    color-scheme: dark;
+    --bg:#131719; --panel:#1b2022; --ink:#f5efdf; --muted:#c0c7c6;
+    --accent:#ffad78; --line:#465053; --measure:72rem;
+    --mono:ui-monospace, "SF Mono", Consolas, monospace;
   }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  * { box-sizing:border-box; }
+  html { scroll-padding-top:1rem; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; }
+  a { color:var(--accent); text-underline-offset:.22em; }
+  a:hover { text-decoration-thickness:.16em; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+  .skip { position:absolute; z-index:2; top:.5rem; left:.5rem; padding:.65rem 1rem; background:var(--bg); transform:translateY(-150%); }
+  .skip:focus { transform:none; }
+  .wrap { width:min(calc(100% - 2.5rem),var(--measure)); margin-inline:auto; }
+  .hero { border-bottom:1px solid var(--line); background:radial-gradient(ellipse at 80% 20%,#36312a,transparent 63%); }
+  .masthead { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.35rem 1.5rem; padding-block:1.15rem; border-bottom:1px solid var(--line); }
+  .label { margin:0; color:var(--accent); font:700 .76rem/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+  .masthead .label:last-child { color:var(--muted); }
+  .hero-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(1rem,5vw,5rem); padding-block:clamp(2.7rem,9vw,7rem); align-items:center; }
+  h1,h2 { font-family:Georgia,serif; font-weight:400; text-wrap:balance; }
+  h1 { font-size:clamp(3rem,8vw,6.3rem); line-height:.98; letter-spacing:-.055em; margin:.3rem 0 1.1rem; }
+  h1 span { display:block; }
+  h1 em { font-size:.61em; font-style:normal; line-height:1.08; letter-spacing:-.04em; }
+  h2 { font-size:clamp(1.9rem,4vw,3rem); line-height:1.13; letter-spacing:-.025em; margin:0 0 .75rem; }
+  h3 { color:var(--accent); font-size:1.02rem; line-height:1.4; margin:1.65rem 0 .45rem; }
+  .hero .desc { max-width:45ch; font-size:clamp(1.05rem,2vw,1.28rem); margin:0 0 1rem; }
+  .meta,.desc,.foot { color:var(--muted); }
+  .hero .meta { margin:0; }
+  .art { margin:0; padding:1rem; border:1px solid var(--line); background:#141819; }
+  .art svg { display:block; width:100%; height:auto; }
+  .art figcaption { border-top:1px solid var(--line); margin-top:.75rem; padding-top:.75rem; }
+  .body-grid { display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr); align-items:start; gap:clamp(1rem,4vw,4rem); padding-block:2rem 4rem; }
+  .index { position:sticky; top:1rem; min-width:0; }
+  .index ul { margin:.65rem 0 0; padding:0; list-style:none; }
+  .index a { display:block; padding:.55rem .35rem; border-bottom:1px solid var(--line); color:var(--ink); }
+  main { min-width:0; }
+  .card { border-top:1px solid var(--line); padding:clamp(1.1rem,3vw,2rem) 0; }
+  .card p,.card ul,.card blockquote { max-width:68ch; }
+  .card ul { padding-left:1.3rem; }
+  .card li+li { margin-top:.48rem; }
+  .card :last-child { margin-bottom:0; }
+  .card:target { border-top-color:var(--accent); }
+  .sources,blockquote { padding:.9rem 1rem; border-left:2px solid var(--accent); background:var(--panel); margin:1.2rem 0 0; overflow-wrap:anywhere; }
+  .timeline strong { color:var(--accent); }
+  .animation summary { cursor:pointer; width:fit-content; color:var(--accent); font-weight:650; }
+  .anim-row { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
+  canvas.anim { border:1px solid var(--line); max-width:100%; height:auto; }
+  footer { border-top:1px solid var(--line); color:var(--muted); }
+  footer .wrap { padding-block:1.2rem 2.5rem; }
+  @media (max-width:47rem) {
+    .hero-grid,.body-grid { grid-template-columns:minmax(0,1fr); }
+    .art { max-width:24rem; }
+    .index { position:static; }
+    .index ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1rem; }
   }
-  header.hero {
-    position: relative;
-    padding: 72px 24px 48px;
-    text-align: center;
-    overflow: hidden;
-    border-bottom: 1px solid var(--rule);
+  @media print {
+    :root { color-scheme:light; --bg:#fff; --ink:#000; --muted:#333; --accent:#50301e; --line:#777; --panel:#eee; }
+    .skip,.index,.art,.animation { display:none; }
+    .hero { background:none; }
+    .hero-grid,.body-grid { display:block; padding-block:1rem; }
+    h2,h3 { break-after:avoid; }
   }
-  .hero h1 {
-    margin: 0 0 8px;
-    font-size: 42px;
-    letter-spacing: 0.5px;
-  }
-  .hero p { margin: 0; color: var(--muted); }
-  .anim-row {
-    margin-top: 24px;
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  canvas.anim {
-    background: #111;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  }
-  main {
-    max-width: 960px;
-    margin: 32px auto 80px;
-    padding: 0 16px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
-  }
-  h1, h2, h3 { line-height: 1.25; }
-  h2 { font-size: 28px; margin: 0 0 12px; }
-  h3 { font-size: 20px; margin: 16px 0 8px; color: var(--accent); }
-  .meta { color: var(--muted); }
-  .desc { color: var(--muted); }
-  ul { padding-left: 20px; }
-  li + li { margin-top: 4px; }
-  blockquote {
-    margin: 12px 0;
-    padding: 12px 16px;
-    background: #0f1524;
-    border-left: 3px solid var(--accent);
-    color: var(--muted);
-    border-radius: 6px;
-  }
-  .foot {
-    margin-top: 16px;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 24px 16px 60px;
-  }
-  a.btn {
-    display: inline-block;
-    padding: 10px 14px;
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    color: var(--fg);
-    text-decoration: none;
-    transition: transform .15s ease, background .15s ease;
-    background: #121826;
-  }
-  a.btn:hover { transform: translateY(-1px); background:#151c2c; }
 </style>
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="hero">
-    <h1>Proyecto 1984</h1>
-    <p>Jorge Cardiel Herrera · 2025-10-22</p>
-    <div class="anim-row">
-      <canvas id="anim1" class="anim" width="140" height="140"></canvas>
-      <canvas id="anim2" class="anim" width="140" height="140"></canvas>
-      <canvas id="anim3" class="anim" width="140" height="140"></canvas>
+    <div class="wrap">
+      <div class="masthead">
+        <p class="label">Archivo de investigación</p>
+        <p class="label">Técnica / cultura / poder</p>
+      </div>
+      <div class="hero-grid" id="intro">
+        <div>
+          <h1><span>1984</span> <em>Un año que nos lee</em></h1>
+          <p class="desc">Un archivo sobre las infraestructuras técnicas, los imaginarios culturales y las formas de control que se cruzan alrededor de 1984.</p>
+          <p class="meta">Jorge Cardiel Herrera</p>
+        </div>
+        <figure class="art">
+          <svg viewBox="0 0 380 220" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="reticula" width="18" height="18" patternUnits="userSpaceOnUse">
+                <path d="M18 0H0V18" fill="none" stroke="#344043" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="380" height="220" fill="url(#reticula)"/>
+            <g fill="none" stroke-width="1.6">
+              <path d="M0 109H380M188 0V220" stroke="#778489" stroke-dasharray="3 5"/>
+              <circle cx="135" cy="108" r="63" stroke="#ffad78"/>
+              <rect x="158" y="44" width="125" height="125" stroke="#ede4cc"/>
+              <path d="M105 176 189 31l84 145Z" stroke="#ffad78"/>
+            </g>
+            <g fill="#ffad78"><circle cx="189" cy="31" r="4"/><circle cx="283" cy="169" r="4"/><circle cx="72" cy="108" r="4"/></g>
+          </svg>
+          <figcaption class="label">Figura 01 · Estudios geométricos</figcaption>
+        </figure>
+      </div>
     </div>
   </header>
-
-  <main>
-    
-<section id="intro" class="card">
-  <h1>Proyecto 1984</h1>
-  <p class="meta"><span>2025-10-22</span> · <span>Jorge Cardiel Herrera</span></p>
-  <p class="desc">Proyecto de investigación sobre las resonancias tecnoculturales del año 1984: un archivo sobre el acoplamiento entre técnica, cultura y poder.</p>
-</section>
+  <div class="wrap body-grid">
+    <nav class="index" aria-labelledby="indice">
+      <p class="label" id="indice">Contenido</p>
+      <ul>
+        <li><a href="#tesis">Tesis</a></li>
+        <li><a href="#arquitectura">Ejes del corpus</a></li>
+        <li><a href="#tsmc">Silicio y Taiwán</a></li>
+        <li><a href="#mexico">México y San Juanico</a></li>
+        <li><a href="#conclusion">Conclusión</a></li>
+        <li><a href="#timeline">Cronología</a></li>
+        <li><a href="#biblio">Bibliografía</a></li>
+        <li><a href="#estudios">Estudios geométricos</a></li>
+      </ul>
+    </nav>
+    <main id="contenido" tabindex="-1">
 
 <section id="tesis" class="card">
-  <h2>VIII. 1984 – un año que nos lee</h2>
+  <h2>La tesis del archivo</h2>
   <p><strong>Tesis general</strong> — 1984 no sólo designa un año histórico, sino un umbral semiótico: un punto de condensación donde las infraestructuras técnicas, los imaginarios culturales y las epistemes del control se acoplan. No lo leemos; nos lee.</p>
 </section>
 
@@ -164,11 +169,12 @@
 </section>
 
 <section id="tsmc" class="card">
-  <h2>Infraestructuras del silicio: TSMC (Taiwan Semiconductor Manufacturing Company, 1984)</h2>
-  <p><strong>Contexto.</strong> La fundación de TSMC en 1984 inaugura el modelo <em>fabless/foundry</em> que disocia diseño y manufactura: la arquitectura del chip se separa de su producción. Este gesto técnico prefigura la externalización funcional propia de la globalización posterior.</p>
+  <h2>Infraestructuras del silicio: del ITRI (1984) a TSMC (1987)</h2>
+  <p>En 1984, el Instituto de Investigación en Tecnología Industrial de Taiwán (ITRI) comenzó la construcción de una planta piloto para su programa de circuitos integrados a muy gran escala (VLSI). La planta entró en operación en 1986. De ese esfuerzo surgió TSMC, constituida el 21 de febrero de 1987. Su modelo de fundición por contrato permitió a unas empresas diseñar chips y encargar su fabricación a otra.</p>
+  <p class="sources"><strong>Fuentes:</strong> <a href="https://50th.itri.org.tw/history/semiconductors/2/">Cronología del ITRI</a> · <a href="https://investor.tsmc.com/static/annualReports/2022/english/ebook/files/basic-html/page309.html">Informe anual de TSMC</a></p>
   <ul>
     <li><strong>Autopoiesis ↔ Modularidad.</strong> Clausura funcional y acoplamientos selectivos; el diseño observa sin intervenir directamente la manufactura.</li>
-    <li><strong>Ciberespacio ↔ Silicio.</strong> <em>Neuromancer</em> imagina, TSMC materializa; pensamiento digital hecho mineral.</li>
+    <li><strong>Ciberespacio ↔ Silicio.</strong> <em>Neuromancer</em> ofrece una figura del ciberespacio; el caso taiwanés muestra la infraestructura material necesaria para expandir la computación. La relación es comparativa, no causal.</li>
     <li><strong>Capitalismo electrónico ↔ Performatividad.</strong> Fábrica invisible; el poder migra de la disciplina visible a la infraestructura técnica.</li>
     <li><strong>Taiwán ↔ Geopolítica.</strong> Nodo crítico de la siliconización del conflicto; frontera tecnológica y simbólica.</li>
     <li><strong>Estética de la precisión.</strong> Belleza del nanómetro frente al exceso del cuerpo en la cultura pop de 1984.</li>
@@ -189,22 +195,29 @@
 
 <section id="conclusion" class="card">
   <h2>Conclusión provisional</h2>
-  <p>TSMC cristaliza el paso del poder visible (propaganda, espectáculo) al poder invisible (arquitectura técnica). San Juanico, por contraste trágico, revela el reverso de esa infraestructura: su fragilidad masiva. En el archivo 1984, la línea más fina del diagrama es el silicio; la más gruesa, la cicatriz urbana. Entre ambas, los imaginarios culturales delinean el régimen de sentido del presente.</p>
+  <p>El caso de TSMC, como prolongación del archivo, cristaliza el paso del poder visible (propaganda, espectáculo) al poder invisible (arquitectura técnica). San Juanico, por contraste trágico, revela el reverso de esa infraestructura: su fragilidad masiva. En el archivo 1984, la línea más fina del diagrama es el silicio; la más gruesa, la cicatriz urbana. Entre ambas, los imaginarios culturales delinean el régimen de sentido del presente.</p>
 </section>
 
 <section id="timeline" class="card">
-  <h2>Línea de tiempo — selección inicial (no exhaustiva)</h2>
+  <h2>Línea de tiempo</h2>
+  <p class="meta">Selección inicial del corpus.</p>
+  <h3>Hitos de 1984</h3>
   <ul>
-    <li><strong>Tecnología/industria</strong>: Fundación de TSMC (Taiwán).</li>
+    <li><strong>Taiwán</strong>: comienza la construcción de la planta piloto del ITRI.</li>
     <li><strong>Publicidad/tecno‑imaginario</strong>: Anuncio Apple “1984”.</li>
     <li><strong>Literatura</strong>: Publicación de <em>Neuromancer</em> (William Gibson).</li>
     <li><strong>Cine</strong>: <em>The Terminator</em> (James Cameron).</li>
     <li><strong>Música</strong>: <em>Purple Rain</em> (álbum y película, Prince).</li>
-    <li><strong>Liminales</strong>: <em>Flashdance</em> (impacto consolidado en 1984); <em>Secretos</em> (resonancia 1984).</li>
     <li><strong>Cine/teoría</strong>: Kracauer, <em>Von Caligari zu Hitler</em> (ed. Suhrkamp, 1984).</li>
     <li><strong>México</strong>: Explosiones de San Juanico (19 nov).</li>
     <li><strong>Pop europeo</strong>: <em>Japan ist weit</em> (Sandra); <em>Self Control</em> (Raf / Laura Branigan).</li>
     <li><strong>Archivo retro‑futurista</strong>: <em>Acapulco Nights</em> (G. J. Lunghi).</li>
+  </ul>
+  <h3>Antecedentes y prolongaciones</h3>
+  <ul class="timeline">
+    <li><strong>1983 · Antecedentes:</strong> <em>Flashdance</em> y <em>Secretos</em>, con resonancias en 1984.</li>
+    <li><strong>1986 · Prolongación:</strong> entra en operación la planta piloto VLSI del ITRI.</li>
+    <li><strong>1987 · Prolongación:</strong> se constituye TSMC.</li>
   </ul>
   <blockquote>El proyecto integra una lista ampliada (100+ entradas) que se verterá por módulos temáticos (tecnología, cine, música, política, teoría, México/AL).</blockquote>
 </section>
@@ -225,10 +238,19 @@
   <p class="foot">Archivo de investigación en curso — Jorge Cardiel Herrera</p>
 </section>
 
+    <details class="card animation" id="estudios">
+      <summary>Estudios geométricos del archivo</summary>
+      <p class="meta">Círculo, cuadrado y triángulo. La animación es opcional.</p>
+    <div class="anim-row" aria-hidden="true">
+      <canvas id="anim1" class="anim" width="140" height="140"></canvas>
+      <canvas id="anim2" class="anim" width="140" height="140"></canvas>
+      <canvas id="anim3" class="anim" width="140" height="140"></canvas>
+    </div>
+    </details>
   </main>
 
   <footer>
-    © 2025 Jorge Cardiel Herrera. Archivo en desarrollo.
+    <div class="wrap">© 2025 Jorge Cardiel Herrera. Archivo en desarrollo.</div>
   </footer>
 
 <script>
@@ -236,27 +258,49 @@ const ANIM_CIRCLE = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIA
 const ANIM_SQUARE = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAABhUlEQVR4nO3dsQ3DMAwAwTjIAvL+M3oGt+lcmc4HdwtQwINSqW2t9eK3vZ8+ANdEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJECviMTTqOY2zWmH3fB6bYpACRAkQKmHuTvs1c5TeZf1xtUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIAc98zfOXX8fdxyYFiBQgUsC21nr6DFywSQEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEnejsKTb/vmcIAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAABhElEQVR4nO3VwQnDMBAAwTi4Aan/GlVDvvn5I+MsmSngOFhOOsYYL37b++kFuCZSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFHDuHbfW2juwa865a5RLChApQKSAzX/St42PcsVNX7JLChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQLO+0avte4b/ldcUoBIASIFHGOMp3fggksKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAj6H+gpN0nv34QAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAABh0lEQVR4nO3VwQnDMBAAwTi4Abn/GlVDfiE/QyxI1sz8JQ6Wk7YxxoP/9vz1AJwTKUCkAJECRAoQKUCkAJECRAoQKUCkAJECRAoQKUCkAJECRAoQKUCkAJEC9ovn55xL5ri94zi+PmuTAkQKECng6p/06cqze0urPmybFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSwL7wrjnnwtt4s0kBIgWIFLCNMX49AydsUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFvACPnQpNdSEZLAAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAABhElEQVR4nO3VwQnDMBAAwTi4Aan/GlVDvvn5I+MsmSngOFhOOsYYL37b++kFuCZSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFHDuHbfW2juwa865a5RLChApQKSAzX/St42PcsVNX7JLChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQLO+0avte4b/ldcUoBIASIFHGOMp3fggksKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAj6H+gpN0nv34QAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAABhUlEQVR4nO3dsQ3DMAwAwTjIAvL+M3oGt+lcmc4HdwtQwINSqW2t9eK3vZ8+ANdEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJECviMTTqOY2zWmH3fB6bYpACRAkQKmHuTvs1c5TeZf1xtUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIASIFiBQgUoBIAc98zfOXX8fdxyYFiBQgUsC21nr6DFywSQEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEnejsKTb/vmcIAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAABhElEQVR4nO3csQnDQAxA0ThkgfP+M3oGNylSBFzqPrw3geAj1OlYa73Y23t6AJ6JFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBn+kBvq7rmh7hv/M8p0ewSQUiBYgUsMtN+jV+BnY7kDYpQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKSAHd/W7PY1ZpxNChApQKSAY601PQMPbFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBdxq9QpNmAOoIwAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAABhklEQVR4nO3bwQkDMQwAwVxIA3b/NV4N+YYQcr+zF2YqECxCLx1jjAd7e64egGsiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFLAa/UAP5znuXaAOefaAb7YpACRAkQK2PEmfbrtPCw/hH/YpACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAnZ/x9z5S/I2NilApACRAo4xxuoZuGCTAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKEClApACRAkQKECngDWTZCk1wg1uqAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAABhElEQVR4nO3csQnDQAxA0ThkgfP+M3oGNylSBFzqPrw3geAj1OlYa73Y23t6AJ6JFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBIgWIFCBSgEgBn+kBvq7rmh7hv/M8p0ewSQUiBYgUsMtN+jV+BnY7kDYpQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKQAkQJEChApQKSAHd/W7PY1ZpxNChApQKSAY601PQMPbFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBYgUIFKASAEiBdxq9QpNmAOoIwAAAABJRU5ErkJggg=="];
 const ANIM_TRIANGLE = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAACrElEQVR4nO3cS27jQAxFUabRG5D2v0atIYMXVKft8t+W+Mh7hwECCDggWSN/LcsSlLs/R38A3Q4kg0AyCCSDQDIIJINAMggkg0AyCCSDQDIIJINAMggkg0AyCCSDQDIIJINAMggkg0AyCCSDQDIIJINAMggkg7Igbdt29CfkLQtSRGzbBtW0REgKp/PSIQUjdVZGJAXVKC+SgiryI6nmThmR1nU9/2PnkcqIFBHrukI1Soqkpk7Rb/ulRgpGKiLyI6nmVB5I6sr2q03lhBSXRypKHyozJNVt+1kiqT5Uxkiqw6GyR4oGh6oCkiq8/eogqZJU1ZBUse1XEylqjVRZJFWDqjiScn+mt0AK82d6FyRluv16ISk7qo5Iymj79UUKn5FqjaTyU4H0U+ZnOkj/SvtMB+m0hNsPpHmpqEC6VpJDBdKNMhwqkO7q2O0H0gMdRQXSw+2//UB6pp1HCqTn240KpFfb4ZkO0hv69DMdpLf1ue3395V/ppOmGJeG7P5Aek8f4lEgvdqlVfYuoQDpxT46QCOQnmwfHgXSw+3Jo0B6oB3OzzSQ7m3/ARqBdLsDeRRI1zqcR4E076jzMw2kSUkGaATSf2XjUSD9lJNHgZTr/EzrjpR5gEZ9kSx4VEckIx7VCyn/+ZnWBcmUR7VAsttvJxVHcudRZZFq8KiCSNbnZ1o1pEoDNKqDVJJHVUAqzKO8keqdn2nGSOUHaGSJ1IdHmSF141E2SE3OzzQPpJ4DNMqO1JxH5UWCZ5QRqfP5mZYR6by2PCo7UnMelRcJnlHS33FA6HfpJgme8xIhwXOpr2VZjv4GulHSm0S/A8kgkAwCySCQDALJIJAMAskgkAwCySCQDALJIJAMAskgkAwCySCQDALJIJAMAskgkAwCySCQDALJIJAMAsmgb25ITZqjsJzHAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAAC6klEQVR4nO3cUW4bMQxFUaXoBsb7X+OsoX+CUNuRPSOJ71Lv/gYIlJ6QTBEgP8dxFKfdn+gHuH5GAmQkQEYCZCRARgJkJEBGAmQkQEYCZCRARgJkJEBGAmQkQEYCZCRARgJkJEBGAmQkQJsinecZ/YQv2hGJJVQ2RKpCIKq9kEAwbRshQYXKPkhcobIJ0jshilx+pP8kHo9H1EsulxwpgVDJjZRDqCRG+lAIcZZyIv0uhBuphEhptlwtG1I+oZIM6ZqQ/lnKg/SVEGvCkiCl3HK1DEj3hcQ3Hh7pshBo2thIubdcDYy0iVDhIg0XUj5LSKRRQpTh4yHts+VqMKQNhQoLabaQ7FnCIE0SQswiA2nPLVcDIK0U0tx46kgLhPTnUhpp8y1X00WyUE0UKVBI8CwpIq0XEh9TOSRvuee0kCz0MiEkHSG1s6SCFC6kPLUSSOFC4sUjWahbMJKskNRZikRSEwp/wLvCkNSElItBQgjpbLwAJGUhqcfUViMpC8m2FMlC11qHRBQSOUuLkEBCgm9bgQQS0mw6koXuNxcpgZDCWZqIxBVSe+osJK6QYFOQLDS28Uj5hMLP0mCkNEJSLx+JlEZIrWFIuYViN94YpOev4TzP8FV+M53vs7/3P8UvGO2HdL5mXAOQ2n99g83o5ziOGZ/3812nDCZyaGchtX0IpqmlsAAGrLtu3oc3W4HUZrALrVh33ZQPmMJZkkBqEzxg4WO9et118z58Tm6S3hU4YeEbD4NUC9GKHVy5dddtw33IQ2rbBIy37rrN+IE+9iwlRGobeMACx5G97rrl2IfJkdq4YMnXXbfLvz5e6bfRJL3sw/GKbXekNlkwI71OCmz3m/RVUf9b8iR9UdR4eZIAxf8BKNfNSICMBMhIgIwEyEiAjATISICMBMhIgIwEyEiAjATISICMBMhIgIwEyEiAjATISICMBMhIgIwEyEiAjATISICMBMhIgIwEyEiAjATISICMBMhIgP4BlRdi3JhB4+AAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAADEElEQVR4nO2dy3HjQAwFn7c2ASn/GBWDD7ywRO/q4yHwGnodgGo4zQbhk78ul4uCN3+6DxAeE0kAIglAJAGIJACRBCCSAEQSgEgCEEkAIglAJAGIJACRBCCSAEQSgEgCEEkAIglAJAGIJACRBCCSAEQSgEgCEEkAIglAJAGIJACRBCCSAEQSgEgCEEkAIglAJAGIJACRBCCSAEQSgEgCEEkAIglAJAH4u/wXb7fb8t9kcb1e1/7g+pKWH5HFGY+fcQfgFEkfG9NJD77+m/QjU7XVfIDPGnd3Vj5hmzjvRaz7Js3zVPZEJ0qaOuI27gyd+rDnlvQhQ+/s1zEr+DsUv22nSxofU8FUbyiJ7qn+/BWSBm8QNY9WVNKYoddy8iwOL1C5du+pkzQmpo3KGZ6SnqXxrSqVNCam4lWouSSKp95zVksasI7XP0JDSbih137CLA6v0TIJeiSBYnI4m0tJDndxpOuv1zvaJOE2iMYDd5ZkPvR8zuMy7szp7b5Zkm1MPidRuyQE7Z/PfkmGMTmcYU+/pCO9d2Sydu+xkORwET9icjALSbIZem6DbsNFkiEmGclKUntMnhnJSpIVPhnJTVJjTLYZyU2SmjwZrt177CS142ZInpKKY3IedBuOkhoxzEi2kspi8s9ItpKOFNymZ0ZyllRwZYiM5CxJJw8987V7j7WkMpwNyV/SSTFRBt2Gu6QCzDMSQtLymFgZCSHpyMJb9s9IFEkLrxKXkSiStGjogdbuPRhJy6EYEkvSL2MiDroNkqQjb987KCPhJL19udyMhJOkFRsEKyMRJb0BOiNBJf0mJlxGgkp6CXpG4kp6MiboX693UCUdeVgM1JDQkh5e+oBBtwGWpFc2CG5Gokv6D2My0gBJz8SEzkhl//WlkkkNbeBL0qNQ6BlphiT928QAQxojaTZzJB2jmZGRJkkazChJ+3TGZKRhkqYyTdIW0KSMJH1dLpfuM4QHTCtpJJEEIJIARBKASAIQSQAiCUAkAYgkAJEEIJIARBKASAIQSQAiCUAkAYgkAJEEIJIAfANht993fiKghQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAADB0lEQVR4nO3cXU7DMBBFYYPYQLr/NWYNPCBVIze4aX4899j3vCFoEvnDnj5U/VqWpTjtvrMfwL3PSICMBMhIgIwEyEiAjATISICMBMhIgIwEyEiAjATISICMBMhIgIwEyEiAjATISICMBIiEtK5r9iPkREIqszphkJ48EzphkGKzOSGRymROVKQykxMD6T+PSZwYSLHH4xF/nMGJh1Tmc0IilcmcAEj/AczjBECKVTCTOMGQXpvBCY9UJnBSR9q54mM7qSPFKon2b0dyIiG9bVQnaaQDqzykkzRSrH3WNf5yACcM0kcN5jQmUhnLSRfp/LIO46SLFNs/kNovhDoxkM40gNP4SIXvJIp0+TqinUSRYocHUvs6ICcA0oVBnRSRbl07opMiUuyqs65xTX0ndaSbYjlNilRQTnJIPReL4iSHFLtjILVvoekkjdQnfScjlSLvpIWUuDrKTlpIsQ4DqX1HHSddpJQ0nYxUJ+gkhKSwHH+pOQkhxfoPpPYD5DqJIimk46SClH6kbCbipIIUSz/rYgpOikhqpTsZaVe5ThJImgOpKtFJAikmNZCqspzkkMRLcTLSx/V3ykdCDKSqzk75SDHlgVTV00kLiVU3JyOdqo9TMhJxIFV1cBLaSaCBVHW3kxASuludMpEGOOti9zmp7CTuWffXuq6vKlc5/VxylTnbY7Cu6/n/PyN91rGvdjtZGhJoIO1/1JsObYmdpDmQUjbNZhJIOunAxIwkChPLQUofSOlj5qPyd1LPVdDfNJvlI90dFCaWgNThrBsAJpa8k65dpsFsnuGPu1FhYkikGWBivZEODyTWm+Zry9xJe1Zztk2zmeJxZ5gqFSTDNPpalqXbzQ4PpDltnqnspNcmh4lpIRlms3wkw7ytH1I1kGyzv647yTDH6vruzh1L5cORrpGRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEA/QIIpjIEwHUcPQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAACt0lEQVR4nO3b2W3DQAxF0XGQBqT+a1QN+WAWw9FmaRY+8t4KBBxwKIytxzRNhXz3MfoB6DiQBAJJIJAEAkkgkAQCSSCQBAJJIJAEAkkgkAQCSSCQBAJJIJAEAkkgkAQCSSCQBAJJIJAEAkkgkAQCSSCQBAJps2VZRj/Cd5+jH8BjfngsJuk1b0KFSXrOIY8FUimOeSyOO+9CJfkk+eexkk7SsiyrQvM893+Yw9JN0s70+BQq2ZC2hNzyWFmQRHms+EjSPFbwF4cAQiXwJMXgsQIiReKxoh138YRKpEkKyWNFQArMY2kjKV4fXEgYKfwA/SaJlIfHEkPKxmMpvYLnFCoqk5SWx/KOlJzHcn3cIWQ5nSR4nnOHBM//HCEluT64kBckBmin8UjwHDYSCZ6TDXsFR+h8AyYJnnfrigTPtfoddwhdrsckwXOztkjwVKkVEtcHFWuCxADVrTISPC2qhgRPu+q8giPUtLuTBE+H7k7SPM+rHiofdktU57jbcoKqStWuhRipdlW+u1ulYqRu1uSCFaq6NbwFZ1HVqu1PFSyqKvX4PYnT72b9fvSD6nK9/4jCorrQgH8Lsajebdhfujj9zjf40xeozuTi+yQW1X4ukAqLajcvSBan32q+kCyoXvKIZHH6/eYXqTBSP7lGsqASQLIyU8kgWTkXlRhSSTlSekhWKipVJCvJfZI2UslxnySPZMU+/YIgWVGpQiFZ8RZVQKQSblHFRLLCnH6RkawAVPGRLOlFlQWpKC+qREiW4un3mKZp9DMM6xDGyZe/6SbpOScGh6VGKtuLylXZkSznVCD95ZYKpNccOoG0kreRSv0KrhKTJBBIAoEkEEgCgSQQSAKBJBBIAoEkEEgCgSQQSAKBJBBIAoEkEEgCgSQQSAKBJBBIAoEkEEgCgSQQSAKBJBBIAn0B6OBAotE5830AAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAADBUlEQVR4nO3d4W3bQBBE4XHgBsT+a1QN+RHAoBXKpGTydt7evAYU3OfblSgH/rjdbkre/an+B6T9ggQoSICCBChIgIIEKEiAggQoSICCBChIgIIEKEiAggQoSICCBChIgIIEKEiAggQoSICCBChIgIIEKEiAggQoSICCBChIgIIEKEiAggQoSICCBGgc0v1+H/Zazfoc+WJrp2VZRr40uo+R/7F58zJFa7ehN2mzXK/d6pHWBWwzL6R1Aftq6E7S86M/+N5vTi2Xm3QQbM7r5YK0LmAPVY47vXK4xz8L9wMbjaQzbsBsC8xx3O022zxEIq2bAax43OmaI2s2DwuQNPbnugEYftzt1mAe1t8kVRwK6w19DZKcfnL952H/cbeb/zwM0rc8wSzGnaon3s+VL7AyJDmtpeOVLLCMu9cqmYdBer8jYKdcKZdfjqT/Vt6yLP97nDX0KpEoe+hg170VcrlJ9C59s2qExJ14V3+cKEZqMPEGfOAzuknExnwkD9L7DXto4oUEWksjH2vVIxHX0uAHj/VIuMY/Gg7Sa5U8vLdDcl5LVV+vWCAh1lLhF2AWSP7VfkUZpP3Kv0R2RLJaS+VC8kHyXEsOQvJBMsxESLZI5RPPR0hWSD4Tz0pIVkgmuQkpSA8ZCskZafxa8hSSG1LhudgKyQ2pKmchBUn2QjJHGrCW/IVkiDTymBBCMkQaFkVI0yKBhOSPdMVaYgnJE+nSU8MJyRPpuohCQiCdNfGgQrJFOv0EuUKyRTo3tJBmQKILiYL09lpqICRnpN8faA8hOSP9sjZC6orUSUggpONrqZmQzJHeON9+QjJHerWWQmIh/TzxugrJH+ngWTcWkj/SkXoLqQFSeyHhkB5IZhASAunZ0U8iJATSZvMICYo0lZCISLMJiYL0TGIGIVGQNptESFykeYQERZpKSCCkL5jZhARC+teEQqr9qy/pYLCbNGdBAhQkQEECFCRAQQIUJEBBAhQkQEECFCRAQQIUJEBBAhQkQEECFCRAQQIUJEBBAhQkQH8BtCZG7Hlnd10AAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAAC90lEQVR4nO3ZUW7qQBBEUYiyAbP/NbKGfPinZbAheKa7blP3M0+KzBxqYuldl2W5OO1+qh/Avc5IgIwEyEiAjATISICMBMhIgIwEyEiAjATISICMBMhIgIwEyEiAjATISICMBMhIgLoh3e/36kcYXyukVaifUyukrvVBigNqNqY+SI1rgvQ4nU5jaoL0tDZOHZDaYOyFR9oI3W63g3+FhkeKbYTaxEZ6OpR+Y2IjxbrO6IJGOphIszGBkWIvZ4R2oiK9PPROtx8S6fi1e+/n3DEhkWKdFrMXD+lfg+gxJh5S7IMZEZ1gSB8ccYP7kIT05vvCY/RLj4QUa7CP98Mgnfz6o8eEQYoNmRHIiYE05EC5NyQDKXbmrKGXHgCJcpTzUkf6+LV7L+KY1JFi3D8qJ5NGmvQ1x41JGik2dUbiTrpIUw+OdXPqIsVmnCno0hNFUj6y/BSRhr9270UZkyJSLPmPh6aTHFLyMSHeIOSQYjknqH/paSEJHpBCWkixzItIfExCSFJHI/UwKkhpr917Kb9BqCDFqs5L9tKTQNI5Ds0kkGK1147mmOqRRA5iL4XHq0eKKfz1VniGTcVICt/Tx9QuvUqk8tduSirXnZqQ1JjKkMrvEFASS1Kb0ZrOmGqQoDOqeuz6JWnOaE3k2QqQWDNSuPSykfza/UGV1x1FqHxMqUisi+6g5A9StiTKjNZqnzYPiT6jwksvCcnvC2cquO64QlVjykCiX3QH5Xy07CVxZ7RW8vzTkfrNKP/SS10SfUZVzUXqN6O15DFNRPJr96iSrrt+QpljmoXU9aI7aN5H/p30ezd9odnApizpa0kmffD6/z53LxuP9LUzWpvx8a/Lsgz/pW5svu4AGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQmQkQAZCZCRABkJkJEAGQnQH9JZAy7IdvrCAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAIAAAAhotZpAAADDUlEQVR4nO3cUW7bMBRE0UnRDUj7X6PXkI+irtDakGtTfHMf5/4HZnBMvgQQ9bVtm5J3P6oXkM4LEqAgAQoSoCABChKgIAEKEqAgAQoSoCABChKgIAEKEqAgAQoSoCABChKgIAEKEqAgAQoSoCABChKgIAEKEqAgAQoSoCABChKgIAEKEqAgAQoSoCC92e12m/ZZP6d9UoNmwhwL0nkPbfZ9n7aAID2uatM8LEh/soI5tjqSLcyxRZFetDkOnuOPzBxIWgrpDRiTmiNxYY41RHp9zLxuUzu6+iBN2zTztx0bqcdpdhoPaRGYYxikQpvy/6WskQw3TckGtUMyhCnPAumKP5pHVX7WqRYJt2mqVjIbCQfj0AykwHzYVUjOY+b1HAaShiM13jSFax6A1BjGpAFI+74/cwrMkMY8d/cvxr7vdCGTgaSBD0f+ReLzGw6p9gs38gnW3k6FDX7MuI2T1crHPwvexule+XC95IH9fk61XXWrIk4Du/DqC9fJbanX3k/iOt0rH0iacImsgVN5M276xenDJl3HBDkZrm3enVmQ0z2HgaTJF5uJTg7Nvn0epzcqeEWAs5PVYu7VvMfB2emeyUBS4cs2EE4mVb4Rxc2pfAHPKn5tjZvTPZ+zTuVIMnbyqR5JcTrLAkkGTs7fDBckGTg9W0l5RkhycrLKC0lxepQdkiqczL8Kjkgq3U9uA0m2SMq5d8gXSXH6nTWSpjj527sjae5+MhxIQiBp+XOPgaTLnBDeGCRdv588zzqxkLTquQdD0pJOPCSNc6IAI5F0wX6yHUjiImmlcw+MpGWc2Ej6wAkkikfSiP3kPJDUA0ndz70mSPpPJ5ZiHyS9u5/Mzzo1Q1LTc68bkjo6NUTSmROOrSeSXt5P/gNJjZHU6NzrjKQuTs2R1MKpP5KeDx7EQNIiSOJ4PGwVJJGdFkIS1mktJB2cQGDLIQnF86uvbduq15BOWnEn4QoSoCABChKgIAEKEqAgAQoSoCABChKgIAEKEqAgAQoSoCABChKgIAEKEqAgAQoSoCAB+gbzWiA0nODZgAAAAABJRU5ErkJggg=="];
 
-function animatePNGSequence(canvas, frames, fps) {
-  const ctx = canvas.getContext('2d');
-  let i = 0;
-  function tick() {
-    const img = new Image();
-    img.onload = () => {
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    };
-    img.src = frames[i % frames.length];
-    i++;
-    setTimeout(tick, 1000/fps);
-  }
-  tick();
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  animatePNGSequence(document.getElementById('anim1'), ANIM_CIRCLE, 10);
-  animatePNGSequence(document.getElementById('anim2'), ANIM_SQUARE, 8);
-  animatePNGSequence(document.getElementById('anim3'), ANIM_TRIANGLE, 12);
+const studies = document.getElementById('estudios');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const series = [
+  ['anim1', ANIM_CIRCLE, 10],
+  ['anim2', ANIM_SQUARE, 8],
+  ['anim3', ANIM_TRIANGLE, 12],
+].map(([id, frames, fps]) => {
+  const canvas = document.getElementById(id);
+  return { canvas, ctx: canvas.getContext('2d'), frames, fps, timer: null, images: [] };
 });
+
+function syncStudies() {
+  for (const study of series) {
+    clearInterval(study.timer);
+    study.timer = null;
+    if (!studies.open || !study.ctx) continue;
+    const draw = (index) => {
+      if (!study.images[index]) {
+        const image = new Image();
+        image.src = study.frames[index];
+        study.images[index] = image;
+      }
+      const image = study.images[index];
+      if (image.complete && image.naturalWidth) {
+        study.ctx.drawImage(image, 0, 0, study.canvas.width, study.canvas.height);
+      } else {
+        image.onload = () => {
+          if (studies.open && (!reducedMotion.matches || index === 0)) {
+            study.ctx.drawImage(image, 0, 0, study.canvas.width, study.canvas.height);
+          }
+        };
+      }
+    };
+    let frame = 0;
+    draw(frame);
+    if (!reducedMotion.matches) {
+      study.timer = setInterval(() => draw(++frame % study.frames.length), 1000 / study.fps);
+    }
+  }
+}
+studies.addEventListener('toggle', syncStudies);
+reducedMotion.addEventListener('change', syncStudies);
+syncStudies();
 </script>
 </body>
 </html>
